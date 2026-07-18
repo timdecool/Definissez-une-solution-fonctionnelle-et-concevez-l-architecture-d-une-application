@@ -3,14 +3,22 @@
   <nav>
     <ul>
       <li>
-        Mes réservations
+        <a routerLink="/">Mes réservations</a>
       </li>
       <li>
         <a routerLink="/chat">Assistance</a>
       </li>
-      <li>
-        Se déconnecter
-      </li>
+      @if(authService.getUser()) {
+        <li (click)="logout()">
+          Déconnexion
+        </li>
+      }
+      @else {
+        <li>
+          <a routerLink="/login">Connexion</a>
+        </li>
+
+      }
     </ul>
   </nav>
 </header>

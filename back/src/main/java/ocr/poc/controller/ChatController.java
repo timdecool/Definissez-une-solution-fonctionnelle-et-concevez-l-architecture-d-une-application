@@ -12,7 +12,7 @@ public class ChatController {
 
     @MessageMapping("/chat")
     @SendTo("/topic/chat")
-    public ChatMessageDto chat(String message) throws Exception {
-        return new ChatMessageDto(1L, message, "me", new Date());
+    public ChatMessageDto chat(ChatMessageDto message) throws Exception {
+        return new ChatMessageDto(1L, message.getContent(), "me", new Date());
     }
 }

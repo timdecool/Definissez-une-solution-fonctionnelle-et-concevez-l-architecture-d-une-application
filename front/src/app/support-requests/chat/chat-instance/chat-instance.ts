@@ -24,6 +24,7 @@ export class ChatInstance {
   messages = signal<Message[]>([]);
 
   ngOnInit(): void {
+    this.chat.connect();
     this.messageSubscription = this.chat.getMessages().subscribe(message => {
       this.messages.set([...this.messages(), message]);
     })

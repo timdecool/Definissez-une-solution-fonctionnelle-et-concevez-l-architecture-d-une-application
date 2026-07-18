@@ -1,21 +1,24 @@
-import { Injectable } from '@angular/core';
+import {inject, Injectable} from '@angular/core';
 import {Message} from './chat/Message';
 import {Observable, Subject} from 'rxjs';
 import {Client} from '@stomp/stompjs';
+import {AuthService} from '../account/login/auth-service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Chat {
-  private client: Client;
+  private client!: Client;
   private messageSubject = new Subject<Message>();
+  authService = inject(AuthService)
 
-  constructor() {
+  connect(): void {
     this.client = new Client({
       brokerURL: ('ws://localhost:8080/chat-ws'),
+      connectHeaders: { Authorization: `Bearer ${this.authService.getToken()}`},
       reconnectDelay: 5000,
       onConnect: () => {
-        console.log("plugged")
+        console.log("plugged", this.authService.getToken())
         this.client.subscribe('/topic/chat', message => {
           this.messageSubject.next(JSON.parse(message.body));
           console.log(message.body);
