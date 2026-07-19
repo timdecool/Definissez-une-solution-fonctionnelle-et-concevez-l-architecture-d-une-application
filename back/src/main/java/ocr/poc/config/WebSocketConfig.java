@@ -1,7 +1,7 @@
 package ocr.poc.config;
 
-import ocr.poc.security.JwtAuthFilter;
-import ocr.poc.security.JwtAuthenticationResolver;
+import ocr.poc.shared.security.JwtAuthFilter;
+import ocr.poc.shared.security.JwtAuthenticationResolver;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageChannel;
