@@ -2,6 +2,7 @@ package ocr.poc.service;
 
 import ocr.poc.model.User;
 import ocr.poc.repository.UserRepository;
+import ocr.poc.security.CustomUserDetails;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -34,11 +35,6 @@ public class CustomUserDetailsService implements UserDetailsService {
         User user = userRepository.findByEmail(login)
                 .orElseThrow(() -> new NoSuchElementException("User not found with login " + login))
                 ;
-
-        return new org.springframework.security.core.userdetails.User(
-                user.getEmail(),
-                user.getPassword(),
-                Collections.emptyList()
-        );
+        return new CustomUserDetails(user);
     }
 }

@@ -12,11 +12,6 @@
   margin: 0;
 }
 
-.bg-blue {
-  background-color: #225ec4;
-  color: white;
-}
-
 .right {
   align-items: flex-end;
 }
@@ -35,22 +30,20 @@
   display: flex;
 }
 
-.send-button {
-  border: 1px solid #225ec4;
+.btn.send-btn {
   border-left: 0;
-  padding: 10px;
   border-radius: 0 5px 5px 0;
   width: 100px;
-  cursor: pointer;
 }
 
-.send-button:hover {
-  background-color: #286edf;
+.bg-blue {
+  background-color: #225ec4;
+  color: white;
 }
 
 .message-input {
   width: 100%;
-  padding: 5px;
+  padding: 8px;
   border-radius: 5px 0 0 5px;
   border: 1px solid lightgray;
   border-right: 0;

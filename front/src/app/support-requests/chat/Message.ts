@@ -1,6 +1,8 @@
 ﻿export interface Message {
-  id: number;
+  id: string;
+  requestId: string;
   content: string;
   author: string;
+  authorType: string
   createdAt: Date;
 }

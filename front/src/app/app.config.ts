@@ -10,6 +10,10 @@ import { routes } from './app.routes';
 import {provideHttpClient, withInterceptors} from '@angular/common/http';
 import {authInterceptor} from './account/auth-interceptor';
 import {AuthService} from './account/login/auth-service';
+import localeFr from '@angular/common/locales/fr'
+import {registerLocaleData} from '@angular/common';
+
+registerLocaleData(localeFr);
 
 export const appConfig: ApplicationConfig = {
   providers: [

@@ -15,5 +15,6 @@ public class ChatMessageDto {
     private String requestId;
     private String content;
     private String author;
+    private String authorType;
     private LocalDateTime createdAt;
 }

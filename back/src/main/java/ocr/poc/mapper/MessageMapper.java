@@ -13,6 +13,7 @@ public class MessageMapper {
         dto.setContent(message.getContent());
         dto.setAuthor(message.getAuthor());
         dto.setCreatedAt(message.getCreatedAt());
+        dto.setAuthorType(message.getAuthorType());
         dto.setRequestId(String.valueOf(message.getRequestId()));
         return dto;
     }

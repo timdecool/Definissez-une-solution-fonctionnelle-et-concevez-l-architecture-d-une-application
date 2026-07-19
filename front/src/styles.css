@@ -6,3 +6,50 @@ html, body {
   padding: 0;
   font-family: 'Roboto', sans-serif;
 }
+
+.btn {
+  padding: 8px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: small;
+}
+
+.bg-red {
+  background-color: #c63101;
+  color: white;
+}
+
+.btn.bg-red {
+  border: 1px solid #c63101;
+}
+
+.btn.bg-red:hover {
+  background-color: #ff3b00;
+}
+
+.bg-blue {
+  background-color: #225ec4;
+  color: white;
+}
+
+.btn.bg-blue {
+  border: 1px solid #225ec4;
+}
+
+.btn.bg-blue:hover {
+  background-color: #286edf;
+}
+
+.card {
+  background-color: lightgray;
+  padding: 10px 30px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.card p {
+  margin: 0;
+}

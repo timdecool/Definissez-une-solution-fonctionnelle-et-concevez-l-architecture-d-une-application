@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -58,10 +59,13 @@ public class SupportRequestService {
     }
 
     public ChatMessageDto addMessage(UUID requestId, ChatMessageDto messageDto, UUID userId) {
+        User user = userRepository.findById(userId).orElseThrow();
+        String author = Optional.ofNullable(user.getFirstName()).filter(String::isBlank).orElse("Client");
         Message message = new Message();
         message.setRequestId(requestId);
         message.setContent(messageDto.getContent());
-        message.setAuthor("Client");
+        message.setAuthor(author);
+        message.setAuthorType("Client");
         return messageMapper.toDto(messageRepository.save(message));
     }
 

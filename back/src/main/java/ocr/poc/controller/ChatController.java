@@ -2,12 +2,14 @@ package ocr.poc.controller;
 
 import ocr.poc.dto.ChatMessageDto;
 import ocr.poc.model.Message;
+import ocr.poc.security.CustomUserDetails;
 import ocr.poc.service.SupportRequestService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.handler.annotation.DestinationVariable;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Controller;
 
 import java.security.Principal;
@@ -23,14 +25,20 @@ public class ChatController {
     SimpMessagingTemplate messagingTemplate;
 
     @MessageMapping("/chat/{requestId}/send")
-    @SendTo("/topic/chat")
     public void handleMessage(
             @DestinationVariable UUID requestId,
             ChatMessageDto message,
             Principal principal
     ) throws Exception {
-//        UUID userId = extractUserId(principal);
-        ChatMessageDto saved = supportRequestService.addMessage(requestId, message, UUID.fromString("uou"));
-        messagingTemplate.convertAndSend("/topic/chat/" + requestId);
+        UUID userId = extractUserId(principal);
+        ChatMessageDto saved = supportRequestService.addMessage(requestId, message, userId);
+        messagingTemplate.convertAndSend("/topic/chat/" + requestId, saved);
+    }
+
+    private UUID extractUserId(Principal principal) {
+        if (principal instanceof UsernamePasswordAuthenticationToken authToken && authToken.getPrincipal() instanceof CustomUserDetails userDetails) {
+            return userDetails.getUserId();
+        }
+        throw new IllegalStateException("Unauthenticated user");
     }
 }

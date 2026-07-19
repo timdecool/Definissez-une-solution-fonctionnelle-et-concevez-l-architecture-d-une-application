@@ -3,10 +3,13 @@ import {ChatService} from '../chat-service';
 import {Chat} from '../Chat';
 import {RequestService} from '../../request-service';
 import {Router} from '@angular/router';
+import {DatePipe} from '@angular/common';
 
 @Component({
   selector: 'app-chat-list',
-  imports: [],
+  imports: [
+    DatePipe
+  ],
   templateUrl: './chat-list.html',
   styleUrl: './chat-list.css',
   standalone: true

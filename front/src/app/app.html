@@ -3,26 +3,24 @@
   <nav>
     <ul>
       <li>
-        <a routerLink="/">Mes réservations</a>
+        <a routerLink="/" class="nav-link btn">Mes réservations</a>
       </li>
       <li>
-        <a routerLink="/requests">Assistance</a>
+        <a routerLink="/requests" class="nav-link btn">Assistance</a>
       </li>
       @if(authService.getUser()) {
-        <li (click)="logout()">
-          Déconnexion
+        <li>
+          <button class="btn bg-red" (click)="logout()">Déconnexion</button>
         </li>
       }
       @else {
         <li>
-          <a routerLink="/login">Connexion</a>
+          <a routerLink="/login" class="btn bg-blue">Connexion</a>
         </li>
-
       }
     </ul>
   </nav>
 </header>
-
 <div class="wrapper">
   <router-outlet />
 </div>

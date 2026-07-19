@@ -27,6 +27,9 @@ public class Message {
 
     private String author;
 
+    @Column(name = "author_type")
+    private String authorType;
+
     @Column(name="created_at")
     private LocalDateTime createdAt;
 

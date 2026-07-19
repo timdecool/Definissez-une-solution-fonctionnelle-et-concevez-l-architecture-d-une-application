@@ -1,11 +1,18 @@
 <form [formGroup]="loginForm" (ngSubmit)="login()">
   <h2>Se connecter</h2>
+
+  <div class="input-block">
     <label>E-mail</label>
-    <input  formControlName="login" />
+    <input formControlName="login" />
+  </div>
+  <div class="input-block">
     <label>Mot de passe</label>
     <input type="password" formControlName="password" />
-
+  </div>
   <button
     [disabled]="loginForm.invalid"
-  >Se connecter</button>
+    class="btn bg-blue"
+  >
+    Se connecter
+  </button>
 </form>

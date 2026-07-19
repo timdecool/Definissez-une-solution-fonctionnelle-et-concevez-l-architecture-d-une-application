@@ -5,12 +5,14 @@ import {ChatService} from '../chat-service';
 import {Subscription} from 'rxjs';
 import {ActivatedRoute} from '@angular/router';
 import {RequestService} from '../../request-service';
+import {DatePipe} from '@angular/common';
 
 @Component({
   selector: 'app-chat-instance',
   imports: [
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    DatePipe
   ],
   templateUrl: './chat-instance.html',
   styleUrl: './chat-instance.css',
@@ -19,6 +21,7 @@ import {RequestService} from '../../request-service';
 export class ChatInstance {
   protected readonly title = signal('ChatService en direct');
 
+  requestId!: string;
   chatService = inject(ChatService);
   requestService = inject(RequestService);
   route = inject(ActivatedRoute);
@@ -27,11 +30,11 @@ export class ChatInstance {
   messages = signal<Message[]>([]);
 
   ngOnInit(): void {
-    const id = this.route.snapshot.params['id'];
-    this.requestService.getChatMessages(id).subscribe(messages => {
+    this.requestId = this.route.snapshot.params['id'];
+    this.requestService.getChatMessages(this.requestId).subscribe(messages => {
       this.messages.set(messages);
     })
-    this.chatService.connect();
+    this.chatService.connect(this.requestId);
     this.messageSubscription = this.chatService.getMessages().subscribe(message => {
       this.messages.set([...this.messages(), message]);
     })
@@ -47,16 +50,20 @@ export class ChatInstance {
   });
 
   sendMessage() {
-    if (this.messageForm.valid) {
-      const message = {
-        id: this.messages().length + 1,
-        content: this.messageForm.value.message,
-        author: "me",
-        createdAt: new Date(),
+    const content = this.messageForm.value.message
+    if (this.messageForm.valid && content) {
+      const message: Partial<Message> = {
+        requestId: this.requestId,
+        content: content,
+        authorType: "CLIENT"
       };
 
-      this.chatService.sendMessage(message as Message);
+      this.chatService.sendMessage(this.requestId, message as Message);
       this.messageForm.reset();
     }
+  }
+
+  isClientMessage(message: Message): boolean {
+    return message.authorType == 'Client'
   }
 }

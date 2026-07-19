@@ -12,16 +12,14 @@ export class ChatService {
   private messageSubject = new Subject<Message>();
   authService = inject(AuthService)
 
-  connect(): void {
+  connect(requestId: string): void {
     this.client = new Client({
       brokerURL: ('ws://localhost:8080/chat-ws'),
       connectHeaders: { Authorization: `Bearer ${this.authService.getToken()}`},
       reconnectDelay: 5000,
       onConnect: () => {
-        console.log("plugged", this.authService.getToken())
-        this.client.subscribe('/topic/chat', message => {
+        this.client.subscribe(`/topic/chat/${requestId}`, message => {
           this.messageSubject.next(JSON.parse(message.body));
-          console.log(message.body);
         });
       },
       onStompError: frame => {
@@ -31,10 +29,10 @@ export class ChatService {
     this.client.activate();
   }
 
-  sendMessage(message: Message) {
+  sendMessage(requestId: string, message: Message) {
     this.client.publish({
-      destination: '/app/chat',
-      body: message.content
+      destination: `/app/chat/${requestId}/send`,
+      body: JSON.stringify(message)
     });
   }
 
