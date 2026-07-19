@@ -13,7 +13,9 @@ import ocr.poc.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.nio.file.AccessDeniedException;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -43,6 +45,19 @@ public class SupportRequestService {
                 .collect(Collectors.toList());
     }
 
+    public List<SupportRequestDto> getAllChats() throws AccessDeniedException {
+        User user = userRepository.findByEmail(AuthService.getCurrentUser()).orElseThrow();
+        if (!user.getRole().equals("SUPPORT")) {
+            throw new AccessDeniedException("Not allowed");
+        }
+
+        return supportRequestRepository.findAll()
+                .stream()
+                .map(supportRequestMapper::toDto)
+                .collect(Collectors.toList());
+
+    }
+
     public SupportRequestDto createChat() {
         User user = userRepository.findByEmail(AuthService.getCurrentUser()).orElseThrow();
         SupportRequest supportRequest = new SupportRequest();
@@ -60,14 +75,28 @@ public class SupportRequestService {
 
     public ChatMessageDto addMessage(UUID requestId, ChatMessageDto messageDto, UUID userId) {
         User user = userRepository.findById(userId).orElseThrow();
-        String author = Optional.ofNullable(user.getFirstName()).filter(String::isBlank).orElse("Client");
+        String authorType;
+        if(user.getRole().equals("SUPPORT")) {
+            authorType = "Support";
+        }
+        else {
+            authorType = "Client";
+        }
+
+        String author = Optional.ofNullable(user.getFirstName()).filter(String::isBlank).orElse(authorType);
         Message message = new Message();
         message.setRequestId(requestId);
         message.setContent(messageDto.getContent());
         message.setAuthor(author);
-        message.setAuthorType("Client");
+        message.setAuthorType(authorType);
         return messageMapper.toDto(messageRepository.save(message));
     }
 
-
+    public boolean canAccessRequest(UUID userId, UUID requestId) {
+        User user = userRepository.findById(userId).orElseThrow();
+        if(Objects.equals(user.getRole(), "SUPPORT")) {
+            return true;
+        }
+        return supportRequestRepository.existsByUserIdAndId(userId, requestId);
+    }
 }

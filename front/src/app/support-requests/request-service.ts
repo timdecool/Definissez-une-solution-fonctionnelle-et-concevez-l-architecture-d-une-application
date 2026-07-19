@@ -15,6 +15,10 @@ export class RequestService {
      return this.apiService.get('support-requests/chats');
    }
 
+   getAllChats(): Observable<Chat[]> {
+     return this.apiService.get('support-requests/chats/all');
+   }
+
    createChat(): Observable<Chat> {
      return this.apiService.post<Chat>('support-requests/chats', null);
    }

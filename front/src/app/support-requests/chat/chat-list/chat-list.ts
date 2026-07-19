@@ -35,7 +35,4 @@ export class ChatList {
   readChat(id: string) {
     this.router.navigate(['/chat/' + id]);
   }
-
-
-
 }

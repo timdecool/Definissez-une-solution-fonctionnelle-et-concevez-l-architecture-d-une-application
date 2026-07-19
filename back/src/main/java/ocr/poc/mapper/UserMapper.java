@@ -20,7 +20,9 @@ public class UserMapper {
         User user = new User();
         user.setEmail(dto.getEmail());
         user.setPassword(dto.getPassword());
+        user.setRole(dto.getRole());
+        user.setFirstName(dto.getFirstName());
+        user.setLastName(dto.getLastName());
         return user;
     }
-
 }

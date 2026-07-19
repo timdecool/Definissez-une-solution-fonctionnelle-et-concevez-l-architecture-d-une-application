@@ -4,6 +4,7 @@ import {LoginForm} from './account/login/login-form/login-form';
 import {Home} from './account/home/home';
 import {ChatList} from './support-requests/chat/chat-list/chat-list';
 import {authGuard} from './account/login/auth-guard';
+import {SupportList} from './support-requests/chat/support-list/support-list';
 
 export const routes: Routes = [
   {
@@ -17,6 +18,11 @@ export const routes: Routes = [
   {
     path: 'requests',
     component: ChatList,
+    canActivate: [authGuard]
+  },
+  {
+    path: 'support',
+    component: SupportList,
     canActivate: [authGuard]
   },
   {

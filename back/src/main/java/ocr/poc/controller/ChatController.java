@@ -1,13 +1,12 @@
 package ocr.poc.controller;
 
 import ocr.poc.dto.ChatMessageDto;
-import ocr.poc.model.Message;
+import ocr.poc.exception.AccessDeniedException;
 import ocr.poc.security.CustomUserDetails;
 import ocr.poc.service.SupportRequestService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.handler.annotation.DestinationVariable;
 import org.springframework.messaging.handler.annotation.MessageMapping;
-import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Controller;
@@ -29,8 +28,11 @@ public class ChatController {
             @DestinationVariable UUID requestId,
             ChatMessageDto message,
             Principal principal
-    ) throws Exception {
+    ) throws AccessDeniedException {
         UUID userId = extractUserId(principal);
+        if(!supportRequestService.canAccessRequest(userId, requestId)) {
+            throw new AccessDeniedException("Cette conversation ne vous appartient pas");
+        }
         ChatMessageDto saved = supportRequestService.addMessage(requestId, message, userId);
         messagingTemplate.convertAndSend("/topic/chat/" + requestId, saved);
     }

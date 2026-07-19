@@ -10,4 +10,5 @@ import java.util.UUID;
 public interface SupportRequestRepository extends JpaRepository<SupportRequest, UUID> {
 
     List<SupportRequest> findAllByUserIdAndType(UUID userId, String type);
+    boolean existsByUserIdAndId(UUID userId, UUID requestId);
 }

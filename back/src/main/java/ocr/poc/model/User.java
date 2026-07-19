@@ -59,6 +59,8 @@ public class User {
     @Column(name="updated_at")
     private LocalDateTime updatedAt;
 
+    private String role;
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
