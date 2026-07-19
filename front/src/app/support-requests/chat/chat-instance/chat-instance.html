@@ -3,7 +3,7 @@
     <div class="message-block" [class.reverse]="isClientMessage(message)">
       <div class="message-zone" [class.right]="isClientMessage(message)">
         <p class="context-box">
-          {{ message.author }}
+          {{ isClientMessage(message) ? 'Vous':message.author }}
         </p>
         <p
           class="message-box"

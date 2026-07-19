@@ -64,6 +64,6 @@ export class ChatInstance {
   }
 
   isClientMessage(message: Message): boolean {
-    return message.authorType == 'Client'
+    return message.authorType == 'CLIENT'
   }
 }
