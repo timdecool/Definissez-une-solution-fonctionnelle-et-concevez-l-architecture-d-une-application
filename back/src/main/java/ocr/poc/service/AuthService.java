@@ -18,6 +18,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.NoSuchElementException;
+import java.util.UUID;
 
 /**
  * Service handling authentication logic and token generation.
@@ -68,8 +69,8 @@ public class AuthService {
      * @return user token and data as data transfer object TokenDTO
      * @throws NoSuchElementException if user is not found
      */
-    public TokenDTO updateUser(Long id, UserRequestDTO userDTO) {
-        User user = userRepository.findById(id)
+    public TokenDTO updateUser(String id, UserRequestDTO userDTO) {
+        User user = userRepository.findById(UUID.fromString(id))
                 .orElseThrow(() -> new NoSuchElementException("User not found with id " + id));
 
         User updatedUser = userMapper.toEntity(userDTO);

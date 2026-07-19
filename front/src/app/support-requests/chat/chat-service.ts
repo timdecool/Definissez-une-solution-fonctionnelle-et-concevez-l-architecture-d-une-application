@@ -1,13 +1,13 @@
 import {inject, Injectable} from '@angular/core';
-import {Message} from './chat/Message';
+import {Message} from './Message';
 import {Observable, Subject} from 'rxjs';
 import {Client} from '@stomp/stompjs';
-import {AuthService} from '../account/login/auth-service';
+import {AuthService} from '../../account/login/auth-service';
 
 @Injectable({
   providedIn: 'root',
 })
-export class Chat {
+export class ChatService {
   private client!: Client;
   private messageSubject = new Subject<Message>();
   authService = inject(AuthService)

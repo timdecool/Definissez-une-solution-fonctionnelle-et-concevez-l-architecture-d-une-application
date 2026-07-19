@@ -1,5 +1,5 @@
 import {inject, Injectable, signal} from '@angular/core';
-import {Observable, tap} from 'rxjs';
+import {catchError, EMPTY, Observable, tap} from 'rxjs';
 import {Router} from '@angular/router';
 import {User} from './User';
 import {AuthRequest} from './AuthRequest';
@@ -47,5 +47,17 @@ export class AuthService {
     localStorage.removeItem(this.tokenKey);
   }
 
+  loadUserFromToken(): Observable<User> {
+    return this.api.get<User>('auth/me').pipe(
+      tap(response => {
+        this.user.set(response);
+      }),
+      catchError(() => {
+        this.removeToken();
+        this.router.navigate(['/']);
+        return EMPTY;
+      })
+    )
+  }
 
 }

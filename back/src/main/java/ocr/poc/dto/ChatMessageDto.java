@@ -4,14 +4,16 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class ChatMessageDto {
-    private Long id;
+    private String id;
+    private String requestId;
     private String content;
     private String author;
-    private Date createdAt;
+    private LocalDateTime createdAt;
 }

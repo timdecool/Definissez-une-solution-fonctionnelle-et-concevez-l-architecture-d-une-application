@@ -1,9 +1,10 @@
 import {Component, inject, signal} from '@angular/core';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Message} from '../Message';
-import {formatDate} from '@angular/common';
-import {Chat} from '../../chat';
+import {ChatService} from '../chat-service';
 import {Subscription} from 'rxjs';
+import {ActivatedRoute} from '@angular/router';
+import {RequestService} from '../../request-service';
 
 @Component({
   selector: 'app-chat-instance',
@@ -16,23 +17,29 @@ import {Subscription} from 'rxjs';
   standalone: true
 })
 export class ChatInstance {
-  protected readonly title = signal('Chat en direct');
+  protected readonly title = signal('ChatService en direct');
 
-  chat = inject(Chat);
+  chatService = inject(ChatService);
+  requestService = inject(RequestService);
+  route = inject(ActivatedRoute);
   private messageSubscription!: Subscription;
 
   messages = signal<Message[]>([]);
 
   ngOnInit(): void {
-    this.chat.connect();
-    this.messageSubscription = this.chat.getMessages().subscribe(message => {
+    const id = this.route.snapshot.params['id'];
+    this.requestService.getChatMessages(id).subscribe(messages => {
+      this.messages.set(messages);
+    })
+    this.chatService.connect();
+    this.messageSubscription = this.chatService.getMessages().subscribe(message => {
       this.messages.set([...this.messages(), message]);
     })
   }
 
   ngOnDestroy(): void {
     this.messageSubscription.unsubscribe();
-    this.chat.closeConnection();
+    this.chatService.closeConnection();
   }
 
   messageForm = new FormGroup({
@@ -48,7 +55,7 @@ export class ChatInstance {
         createdAt: new Date(),
       };
 
-      this.chat.sendMessage(message as Message);
+      this.chatService.sendMessage(message as Message);
       this.messageForm.reset();
     }
   }
