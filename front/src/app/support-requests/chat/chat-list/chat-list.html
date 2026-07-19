@@ -1,0 +1,19 @@
+<h1>Mes demandes d'assistance</h1>
+
+<section class="request-section">
+  <h2>Mes conversations instantanées</h2>
+  <button class="btn bg-blue" (click)="createChat()">
+    Nouvelle conversation
+  </button>
+  <div class="chat-list">
+    <h3>Conversations précédentes</h3>
+    @for(instance of chatHistory(); track instance.requestId) {
+      <div class="card">
+        <p>Conversation du {{ instance.createdAt | date: 'longDate' }}</p>
+        <button class="btn bg-blue" (click)="readChat(instance.requestId)">Lire plus</button>
+      </div>
+    }
+  </div>
+
+
+</section>
