@@ -1,0 +1,30 @@
+<div class="message-list">
+  @for(message of messages(); track message.id) {
+    <div class="message-block" [class.reverse]="isClientMessage(message)">
+      <div class="message-zone" [class.right]="isClientMessage(message)">
+        <p class="context-box">
+          {{ isClientMessage(message) ? 'Vous':message.author }}
+        </p>
+        <p
+          class="message-box"
+          [class.bg-blue]="isClientMessage(message)"
+        >
+          {{ message.content }}
+        </p>
+        <p class="context-box">
+          le {{ message.createdAt | date:'short'}}
+        </p>
+      </div>
+    </div>
+  } @empty {
+    <p class="chat-placeholder">Écrivez le premier message...</p>
+  }
+</div>
+<form [formGroup]="messageForm" (ngSubmit)="sendMessage()" class="form-box">
+  <textarea
+    class="message-input"
+    formControlName="message"
+    placeholder="Écrivez votre message ici..."
+  ></textarea>
+  <button class="btn send-btn bg-blue">Envoyer</button>
+</form>
